@@ -87,90 +87,93 @@ watch(
 </template>
 
 <style scoped>
-.draft-review {
-  display: grid;
-  gap: 14px;
-  padding: 18px;
-  border: 1px solid var(--cb-border);
-  border-radius: 10px;
-}
-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-h3 {
-  font-size: 14px;
-  font-weight: 600;
-}
-header p,
-.confirmation-hint,
-.part-navigation {
-  color: var(--cb-muted);
-  font-size: 12px;
-  line-height: 1.8;
-}
-h4 {
-  font-size: 16px;
-  font-weight: 600;
-  overflow-wrap: anywhere;
-}
-.review-tabs,
-.part-navigation {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.review-tabs [aria-pressed='true'] {
-  color: var(--cb-accent);
-  background: var(--cb-accent-soft);
-}
-.part-navigation {
-  justify-content: center;
-}
-pre {
-  margin: 0;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  font-family: inherit;
-  font-size: 13px;
-  line-height: 1.9;
-}
-.article-part,
-.article-changes {
-  padding: 16px;
-  background: var(--cb-subtle);
-  border-radius: 8px;
-  max-height: 480px;
-  overflow: auto;
-}
-.change-block {
-  padding: 8px 12px;
-  border-left: 3px solid var(--cb-border);
-}
-.change-block > span {
-  font-size: 11px;
-  color: var(--cb-muted);
-}
-.change-block[data-kind='ADDED'] {
-  border-color: var(--cb-accent);
-  background: var(--cb-accent-soft);
-}
-.change-block[data-kind='REMOVED'] {
-  border-color: var(--cb-danger);
-}
-.change-block[data-kind='REMOVED'] > span {
-  color: var(--cb-danger);
-}
-.title-change {
-  font-size: 13px;
-  margin-bottom: 12px;
-  overflow-wrap: anywhere;
-}
-.confirmation-hint code {
-  color: var(--cb-text);
-  overflow-wrap: anywhere;
+@layer halo-plugins.claw-bot-notify {
+  .draft-review {
+    display: grid;
+    gap: 14px;
+    padding: 18px;
+    border: 1px solid var(--cb-border);
+    border-radius: var(--ui-radius-xl);
+  }
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  h3 {
+    font-size: 14px;
+    font-weight: 600;
+  }
+  header p,
+  .confirmation-hint,
+  .part-navigation {
+    color: var(--cb-muted);
+    font-size: 12px;
+    line-height: 1.8;
+  }
+  h4 {
+    font-size: 16px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+  .review-tabs,
+  .part-navigation {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .review-tabs [aria-pressed='true'] {
+    color: var(--cb-accent);
+    background: var(--cb-accent-soft);
+  }
+  .part-navigation {
+    justify-content: center;
+  }
+  pre {
+    margin: 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-family: inherit;
+    font-size: 13px;
+    line-height: 1.9;
+  }
+  .article-part,
+  .article-changes {
+    padding: 16px;
+    background: var(--cb-subtle);
+    border-radius: var(--ui-radius-lg);
+    max-height: 480px;
+    overflow: auto;
+  }
+  .change-block {
+    padding: 8px 12px;
+    border-left: 3px solid var(--cb-border);
+  }
+  .change-block > span {
+    font-size: 11px;
+    color: var(--cb-muted);
+  }
+  .change-block[data-kind='ADDED'] {
+    border-color: var(--cb-success);
+    background: var(--cb-success-soft);
+  }
+  .change-block[data-kind='REMOVED'] {
+    border-color: var(--cb-danger);
+    background: var(--cb-danger-soft);
+  }
+  .change-block[data-kind='REMOVED'] > span {
+    color: var(--cb-danger);
+  }
+  .title-change {
+    font-size: 13px;
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
+  }
+  .confirmation-hint code {
+    color: var(--cb-text);
+    overflow-wrap: anywhere;
+  }
 }
 </style>

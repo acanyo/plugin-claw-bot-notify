@@ -182,199 +182,201 @@ const retryable = computed(
 </template>
 
 <style scoped>
-.runtime-setup-link {
-  display: inline-block;
-  color: var(--cb-accent);
-  font-size: 12px;
-  margin-top: 8px;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-.runtime-card {
-  margin-top: 20px;
-  border: 1px solid var(--cb-border);
-  border-radius: 14px;
-  overflow: hidden;
-}
-.runtime-card :deep(.card-header) {
-  border-color: var(--cb-border);
-}
-.runtime-card :deep(.card-body) {
-  padding: 0;
-}
-.runtime-header {
-  display: flex;
-  width: 100%;
-  justify-content: space-between;
-  align-items: center;
-  gap: 16px;
-  padding: 16px 24px;
-}
-.runtime-heading {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-.runtime-heading h2 {
-  font-size: 16px;
-  font-weight: 600;
-}
-.runtime-body {
-  display: grid;
-  gap: 20px;
-  padding: 20px 24px;
-}
-.runtime-mode {
-  color: var(--cb-muted);
-  font-size: 13px;
-  line-height: 1.8;
-}
-.runtime-dependencies {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-}
-.dependency {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  padding: 16px;
-  border: 1px solid var(--cb-border);
-  border-radius: 10px;
-}
-.dependency-icon {
-  display: grid;
-  flex-shrink: 0;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  background: var(--cb-subtle);
-  border-radius: 9px;
-  color: var(--cb-muted);
-}
-.dependency-icon svg {
-  width: 19px;
-  height: 19px;
-}
-.dependency-content {
-  min-width: 0;
-  flex: 1;
-}
-.dependency-title {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 6px;
-}
-.dependency-title h3 {
-  font-size: 14px;
-  font-weight: 500;
-}
-.dependency-state {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 12px;
-  white-space: nowrap;
-}
-.dependency-state[data-tone='success'] {
-  color: var(--cb-accent);
-}
-.dependency-state[data-tone='danger'] {
-  color: var(--cb-danger);
-}
-.dependency-dot {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: currentColor;
-}
-.runtime-error {
-  color: var(--cb-danger);
-  font-size: 12px;
-  line-height: 1.8;
-  overflow-wrap: anywhere;
-}
-.runtime-retention {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1.5fr 1fr;
-  gap: 16px;
-  padding-top: 20px;
-  border-top: 1px solid var(--cb-border);
-}
-.runtime-retention dt {
-  color: var(--cb-muted);
-  font-size: 12px;
-  margin-bottom: 8px;
-}
-.runtime-retention dd {
-  font-size: 19px;
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-}
-.runtime-retention small {
-  font-size: 12px;
-  font-weight: 400;
-  color: var(--cb-muted);
-}
-.runtime-retention .retention-time {
-  font-size: 12px;
-  line-height: 28px;
-}
-.runtime-details {
-  padding-top: 16px;
-  border-top: 1px solid var(--cb-border);
-  color: var(--cb-muted);
-  font-size: 12px;
-}
-.runtime-details summary {
-  cursor: pointer;
-}
-.runtime-details summary span {
-  float: right;
-  font-variant-numeric: tabular-nums;
-}
-.runtime-details dl {
-  display: grid;
-  gap: 12px;
-  margin-top: 20px;
-}
-.runtime-details dl div {
-  display: grid;
-  grid-template-columns: 100px minmax(0, 1fr);
-  gap: 12px;
-}
-.runtime-details dd {
-  color: var(--cb-text);
-  overflow-wrap: anywhere;
-  font-family: ui-monospace, monospace;
-}
-.runtime-details p {
-  margin-top: 16px;
-}
-@container clawbot (max-width: 680px) {
-  .runtime-retention {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+@layer halo-plugins.claw-bot-notify {
+  .runtime-setup-link {
+    display: inline-block;
+    color: var(--cb-accent);
+    font-size: 12px;
+    margin-top: 8px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
-  .runtime-dependencies {
-    grid-template-columns: 1fr;
+  .runtime-card {
+    margin-top: 20px;
+    border: 1px solid var(--cb-border);
+    border-radius: var(--ui-radius-2xl);
+    overflow: hidden;
+  }
+  .runtime-card :deep(.card-header) {
+    border-color: var(--cb-border);
+  }
+  .runtime-card :deep(.card-body) {
+    padding: 0;
   }
   .runtime-header {
-    flex-wrap: wrap;
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 24px;
   }
-}
-@container clawbot (max-width: 440px) {
-  .runtime-header,
+  .runtime-heading {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .runtime-heading h2 {
+    font-size: 16px;
+    font-weight: 600;
+  }
   .runtime-body {
-    padding-inline: 20px;
+    display: grid;
+    gap: 20px;
+    padding: 20px 24px;
+  }
+  .runtime-mode {
+    color: var(--cb-muted);
+    font-size: 13px;
+    line-height: 1.8;
+  }
+  .runtime-dependencies {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .dependency {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px;
+    border: 1px solid var(--cb-border);
+    border-radius: var(--ui-radius-xl);
+  }
+  .dependency-icon {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    background: var(--cb-subtle);
+    border-radius: var(--ui-radius-lg);
+    color: var(--cb-muted);
+  }
+  .dependency-icon svg {
+    width: 19px;
+    height: 19px;
+  }
+  .dependency-content {
+    min-width: 0;
+    flex: 1;
+  }
+  .dependency-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .dependency-title h3 {
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .dependency-state {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  .dependency-state[data-tone='success'] {
+    color: var(--cb-success);
+  }
+  .dependency-state[data-tone='danger'] {
+    color: var(--cb-danger);
+  }
+  .dependency-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+  .runtime-error {
+    color: var(--cb-danger);
+    font-size: 12px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+  }
+  .runtime-retention {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.5fr 1fr;
+    gap: 16px;
+    padding-top: 20px;
+    border-top: 1px solid var(--cb-border);
+  }
+  .runtime-retention dt {
+    color: var(--cb-muted);
+    font-size: 12px;
+    margin-bottom: 8px;
+  }
+  .runtime-retention dd {
+    font-size: 19px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+  .runtime-retention small {
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--cb-muted);
+  }
+  .runtime-retention .retention-time {
+    font-size: 12px;
+    line-height: 28px;
+  }
+  .runtime-details {
+    padding-top: 16px;
+    border-top: 1px solid var(--cb-border);
+    color: var(--cb-muted);
+    font-size: 12px;
+  }
+  .runtime-details summary {
+    cursor: pointer;
   }
   .runtime-details summary span {
-    display: block;
-    float: none;
-    margin-top: 6px;
+    float: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .runtime-details dl {
+    display: grid;
+    gap: 12px;
+    margin-top: 20px;
+  }
+  .runtime-details dl div {
+    display: grid;
+    grid-template-columns: 100px minmax(0, 1fr);
+    gap: 12px;
+  }
+  .runtime-details dd {
+    color: var(--cb-text);
+    overflow-wrap: anywhere;
+    font-family: var(--ui-font-mono);
+  }
+  .runtime-details p {
+    margin-top: 16px;
+  }
+  @container clawbot (max-width: 680px) {
+    .runtime-retention {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .runtime-dependencies {
+      grid-template-columns: 1fr;
+    }
+    .runtime-header {
+      flex-wrap: wrap;
+    }
+  }
+  @container clawbot (max-width: 440px) {
+    .runtime-header,
+    .runtime-body {
+      padding-inline: 20px;
+    }
+    .runtime-details summary span {
+      display: block;
+      float: none;
+      margin-top: 6px;
+    }
   }
 }
 </style>

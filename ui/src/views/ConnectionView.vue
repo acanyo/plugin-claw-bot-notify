@@ -69,6 +69,7 @@ const showGuide = computed(() => guideNeeded.value && !guideDismissed.value)
     />
     <VEmpty
       v-else-if="!loading && !showGuide"
+      :show-image="false"
       title="暂时无法读取连接"
       message="请确认使用超级管理员账号登录，然后刷新状态。"
     />

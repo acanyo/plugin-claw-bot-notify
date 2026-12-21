@@ -128,123 +128,127 @@ const isAi = computed(() => (props.detail?.record?.type ?? '').startsWith('AI'))
           >前往评论管理核查</RouterLink
         >
         <VButton class="cb-button" :disabled="loading" @click="$emit('refresh')">重新读取</VButton>
-        <VButton class="cb-button cb-primary" type="secondary" @click="close">关闭</VButton>
+        <VButton class="cb-button cb-primary" color="neutral" variant="solid" @click="close"
+          >关闭</VButton
+        >
       </div>
     </template>
   </ClawBotModal>
 </template>
 
 <style scoped>
-.command-detail {
-  display: grid;
-  gap: 20px;
-}
-.detail-placeholder {
-  min-height: 200px;
-  display: grid;
-  place-content: center;
-  justify-items: center;
-  gap: 12px;
-  text-align: center;
-  color: var(--cb-muted);
-  font-size: 13px;
-}
-.detail-placeholder strong {
-  color: var(--cb-text);
-  font-weight: 600;
-}
-.detail-summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding-bottom: 20px;
-  border-bottom: 1px solid var(--cb-border);
-}
-.detail-summary h3 {
-  font-size: 20px;
-  font-weight: 600;
-  letter-spacing: -0.4px;
-}
-.detail-summary p {
-  margin-top: 6px;
-  color: var(--cb-muted);
-  font-size: 12px;
-  font-variant-numeric: tabular-nums;
-}
-.result-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-  padding: 16px;
-  background: var(--cb-subtle);
-  border-radius: 10px;
-}
-dt,
-.reference-details {
-  color: var(--cb-muted);
-  font-size: 12px;
-}
-dd {
-  margin-top: 4px;
-  font-size: 14px;
-  color: var(--cb-text);
-  overflow-wrap: anywhere;
-}
-.detail-notice,
-.review-notice {
-  padding: 12px 16px;
-  border-radius: 10px;
-  font-size: 13px;
-  line-height: 1.8;
-  background: var(--cb-subtle);
-  color: var(--cb-muted);
-}
-.review-notice {
-  background: var(--cb-subtle);
-  color: var(--cb-danger);
-  border: 1px solid var(--cb-border);
-}
-.content-section h3 {
-  margin-bottom: 8px;
-  font-size: 13px;
-  font-weight: 600;
-}
-pre {
-  margin: 0;
-  padding: 16px;
-  background: var(--cb-subtle);
-  border: 1px solid var(--cb-border);
-  border-radius: 10px;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  font-family: inherit;
-  font-size: 13px;
-  line-height: 1.8;
-}
-.response-content pre {
-  border-left: 3px solid var(--cb-accent);
-  background: var(--cb-accent-soft);
-}
-.detail-actions {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-.detail-actions a {
-  margin-right: auto;
-  font-size: 13px;
-  color: var(--cb-accent);
-}
-.reference-details p {
-  margin-top: 8px;
-  overflow-wrap: anywhere;
-}
-@media (max-width: 560px) {
+@layer halo-plugins.claw-bot-notify {
+  .command-detail {
+    display: grid;
+    gap: 20px;
+  }
+  .detail-placeholder {
+    min-height: 200px;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 12px;
+    text-align: center;
+    color: var(--cb-muted);
+    font-size: 13px;
+  }
+  .detail-placeholder strong {
+    color: var(--cb-text);
+    font-weight: 600;
+  }
+  .detail-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--cb-border);
+  }
+  .detail-summary h3 {
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.4px;
+  }
+  .detail-summary p {
+    margin-top: 6px;
+    color: var(--cb-muted);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }
   .result-grid {
-    grid-template-columns: 1fr;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    padding: 16px;
+    background: var(--cb-subtle);
+    border-radius: var(--ui-radius-xl);
+  }
+  dt,
+  .reference-details {
+    color: var(--cb-muted);
+    font-size: 12px;
+  }
+  dd {
+    margin-top: 4px;
+    font-size: 14px;
+    color: var(--cb-text);
+    overflow-wrap: anywhere;
+  }
+  .detail-notice,
+  .review-notice {
+    padding: 12px 16px;
+    border-radius: var(--ui-radius-xl);
+    font-size: 13px;
+    line-height: 1.8;
+    background: var(--cb-subtle);
+    color: var(--cb-muted);
+  }
+  .review-notice {
+    background: var(--cb-subtle);
+    color: var(--cb-danger);
+    border: 1px solid var(--cb-border);
+  }
+  .content-section h3 {
+    margin-bottom: 8px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  pre {
+    margin: 0;
+    padding: 16px;
+    background: var(--cb-subtle);
+    border: 1px solid var(--cb-border);
+    border-radius: var(--ui-radius-xl);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-family: inherit;
+    font-size: 13px;
+    line-height: 1.8;
+  }
+  .response-content pre {
+    border-left: 3px solid var(--cb-accent);
+    background: var(--cb-accent-soft);
+  }
+  .detail-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .detail-actions a {
+    margin-right: auto;
+    font-size: 13px;
+    color: var(--cb-accent);
+  }
+  .reference-details p {
+    margin-top: 8px;
+    overflow-wrap: anywhere;
+  }
+  @media (max-width: 560px) {
+    .result-grid {
+      grid-template-columns: 1fr;
+    }
   }
 }
 </style>

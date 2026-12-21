@@ -21,6 +21,7 @@ defineEmits<{ 'update:page': [page: number]; 'update:size': [size: number] }>()
       </template>
       <VEmpty
         v-if="items.length === 0"
+        :show-image="false"
         title="还没有发送记录"
         message="启用连接后，评论通知、指令回执和测试消息的结果会显示在这里。"
       />
@@ -88,71 +89,72 @@ defineEmits<{ 'update:page': [page: number]; 'update:size': [size: number] }>()
 </template>
 
 <style scoped>
-.delivery-table-wrap {
-  overflow-x: auto;
-  scrollbar-width: thin;
-}
-.delivery-toolbar {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 12px 24px;
-  width: 100%;
-  padding: 14px 20px;
-}
-.delivery-table {
-  width: 100%;
-  border-collapse: collapse;
-  text-align: left;
-  font-size: 12px;
-}
-.delivery-table th {
-  font-size: 12px;
-  color: var(--cb-muted);
-  font-weight: 500;
-  white-space: nowrap;
-}
-.delivery-table th,
-.delivery-table td {
-  padding: 15px 16px;
-  border-bottom: 1px solid var(--cb-border);
-  vertical-align: middle;
-}
-.delivery-table :is(th, td):first-child {
-  padding-left: 20px;
-}
-.delivery-table :is(th, td):last-child {
-  padding-right: 20px;
-}
-.delivery-table tbody tr:last-child td {
-  border-bottom: 0;
-}
-.delivery-table tbody tr:hover {
-  background: var(--cb-subtle);
-}
-.message-kind {
-  display: block;
-  white-space: nowrap;
-}
-code {
-  display: block;
-  color: var(--cb-muted);
-  font:
-    11px ui-monospace,
-    monospace;
-  margin-top: 5px;
-}
-.record-time {
-  white-space: nowrap;
-  color: var(--cb-muted);
-  font-size: 12px;
-  font-variant-numeric: tabular-nums;
-}
-.delivery-explanation {
-  min-width: 130px;
-  max-width: 260px;
-  color: var(--cb-muted);
-  line-height: 1.8;
+@layer halo-plugins.claw-bot-notify {
+  .delivery-table-wrap {
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+  .delivery-toolbar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px 24px;
+    width: 100%;
+    padding: 14px 20px;
+  }
+  .delivery-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 12px;
+  }
+  .delivery-table th {
+    font-size: 12px;
+    color: var(--cb-muted);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .delivery-table th,
+  .delivery-table td {
+    padding: 15px 16px;
+    border-bottom: 1px solid var(--cb-border);
+    vertical-align: middle;
+  }
+  .delivery-table :is(th, td):first-child {
+    padding-left: 20px;
+  }
+  .delivery-table :is(th, td):last-child {
+    padding-right: 20px;
+  }
+  .delivery-table tbody tr:last-child td {
+    border-bottom: 0;
+  }
+  .delivery-table tbody tr:hover {
+    background: var(--cb-subtle);
+  }
+  .message-kind {
+    display: block;
+    white-space: nowrap;
+  }
+  code {
+    display: block;
+    color: var(--cb-muted);
+    font-family: var(--ui-font-mono);
+    font-size: 11px;
+    margin-top: 5px;
+  }
+  .record-time {
+    white-space: nowrap;
+    color: var(--cb-muted);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+  .delivery-explanation {
+    min-width: 130px;
+    max-width: 260px;
+    color: var(--cb-muted);
+    line-height: 1.8;
+  }
 }
 </style>

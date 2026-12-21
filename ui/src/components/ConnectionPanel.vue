@@ -278,290 +278,292 @@ function credential(data: { token: string }) {
 </template>
 
 <style scoped>
-.connection-panel {
-  border: 1px solid var(--cb-border);
-  border-radius: 8px;
-  overflow: hidden;
-}
-.connection-summary {
-  padding: 14px 20px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  border-bottom: 1px solid var(--cb-border);
-}
-.connection-summary h2 {
-  font-size: 14px;
-  font-weight: 600;
-}
-.connection-instruction {
-  padding: 16px 20px 0;
-  color: var(--cb-muted);
-  font-size: 12px;
-  line-height: 1.8;
-}
-.connection-state {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  flex-shrink: 0;
-  color: var(--cb-muted);
-  font-size: 12px;
-}
-.connection-state[data-tone='success'] {
-  color: var(--cb-accent);
-}
-.connection-state[data-tone='danger'] {
-  color: var(--cb-danger);
-}
-.state-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: currentColor;
-}
-.connection-panel > .cb-notice {
-  margin: 16px 20px 0;
-}
-.connection-steps {
-  display: flex;
-  list-style: none;
-  gap: 28px;
-  padding: 20px 20px 0;
-  margin: 0;
-}
-.connection-steps li {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--cb-muted);
-  font-size: 12px;
-}
-.connection-steps .current {
-  color: var(--cb-text);
-  font-weight: 600;
-}
-.connection-steps .done {
-  color: var(--cb-accent);
-}
-.step-number {
-  display: grid;
-  place-items: center;
-  width: 23px;
-  height: 23px;
-  border-radius: 50%;
-  border: 1px solid var(--cb-border);
-  font:
-    11px ui-monospace,
-    monospace;
-}
-.current .step-number {
-  background: var(--cb-text);
-  color: var(--cb-bg);
-  border-color: var(--cb-text);
-}
-.connection-layout {
-  padding: 20px;
-}
-.connection-layout.has-scan {
-  display: grid;
-  grid-template-columns: 260px minmax(0, 1fr);
-  gap: 32px;
-}
-.scan-area {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 14px;
-  text-align: center;
-}
-.scan-area :deep(.formkit-outer) {
-  text-align: left;
-}
-.qr-box {
-  max-width: 100%;
-  background: #fff;
-  padding: 8px;
-  border: 1px solid var(--cb-border);
-  border-radius: 12px;
-}
-.qr-box img {
-  display: block;
-  max-width: 100%;
-  height: auto;
-}
-.qr-placeholder {
-  display: flex;
-  align-items: center;
-  min-height: 240px;
-  flex-direction: column;
-  justify-content: center;
-  width: 100%;
-  background: var(--cb-subtle);
-  border: 1px dashed var(--cb-border);
-  border-radius: 12px;
-  padding: 24px;
-}
-.qr-placeholder strong {
-  font-size: 14px;
-  font-weight: 500;
-}
-.qr-placeholder p,
-.muted {
-  margin-top: 8px;
-  color: var(--cb-muted);
-  font-size: 12px;
-  line-height: 1.8;
-}
-.qr-caption {
-  font-size: 13px;
-}
-.identity-list {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 20px;
-}
-.has-scan .identity-list {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  padding-top: 12px;
-}
-.identity-list dt {
-  color: var(--cb-muted);
-  font-size: 12px;
-}
-.identity-list dd {
-  margin-top: 7px;
-  font-size: 13px;
-  overflow-wrap: anywhere;
-}
-.credential-ready {
-  color: var(--cb-accent);
-}
-.primary-actions {
-  margin-top: 20px;
-}
-.is-linked .identity-area {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 20px;
-}
-.is-linked .primary-actions {
-  margin: 0;
-}
-.is-linked .activity {
-  grid-column: 1 / -1;
-  margin-top: 0;
-  padding-top: 16px;
-}
-.connection-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.instruction {
-  color: var(--cb-muted);
-  font-size: 12px;
-  line-height: 1.8;
-  margin-bottom: 14px;
-}
-.activity {
-  margin-top: 24px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px 28px;
-  padding-top: 20px;
-  border-top: 1px solid var(--cb-border);
-}
-.activity div {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 10px;
-  font-size: 11px;
-  color: var(--cb-muted);
-}
-.connection-settings {
-  border-top: 1px solid var(--cb-border);
-}
-.connection-settings summary {
-  padding: 12px 20px;
-  background: var(--cb-subtle);
-  color: var(--cb-muted);
-  font-size: 12px;
-  cursor: pointer;
-}
-.connection-settings[open] summary {
-  color: var(--cb-text);
-}
-.settings-content {
-  padding: 20px;
-}
-.credential-config {
-  max-width: 720px;
-}
-.settings-description {
-  color: var(--cb-muted);
-  font-size: 13px;
-  line-height: 1.8;
-  margin-bottom: 16px;
-}
-.connection-maintenance {
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 16px;
-  align-items: center;
-  margin-top: 24px;
-  padding-top: 20px;
-  border-top: 1px solid var(--cb-border);
-}
-.connection-maintenance h3 {
-  font-size: 13px;
-  font-weight: 500;
-}
-.connection-maintenance p {
-  color: var(--cb-muted);
-  font-size: 12px;
-  line-height: 1.8;
-  margin-top: 4px;
-}
-@container clawbot (max-width: 760px) {
-  .identity-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .connection-layout.has-scan {
-    grid-template-columns: 1fr;
-    gap: 28px;
-  }
-  .scan-area {
-    max-width: 280px;
-    margin: 0 auto;
-  }
-}
-@container clawbot (max-width: 500px) {
-  .is-linked .identity-area {
-    grid-template-columns: 1fr;
+@layer halo-plugins.claw-bot-notify {
+  .connection-panel {
+    border: 1px solid var(--cb-border);
+    border-radius: var(--ui-radius-lg);
+    overflow: hidden;
   }
   .connection-summary {
-    flex-wrap: wrap;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 1px solid var(--cb-border);
   }
-  .connection-steps {
-    padding-inline: 20px;
-    gap: 16px;
+  .connection-summary h2 {
+    font-size: 14px;
+    font-weight: 600;
   }
-  .connection-steps li {
-    gap: 5px;
-    font-size: 11px;
+  .connection-instruction {
+    padding: 16px 20px 0;
+    color: var(--cb-muted);
+    font-size: 12px;
+    line-height: 1.8;
   }
-  .connection-settings summary {
-    padding-inline: 20px;
+  .connection-state {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+    color: var(--cb-muted);
+    font-size: 12px;
   }
-  .settings-content {
-    padding-inline: 20px;
+  .connection-state[data-tone='success'] {
+    color: var(--cb-success);
+  }
+  .connection-state[data-tone='danger'] {
+    color: var(--cb-danger);
+  }
+  .state-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
   }
   .connection-panel > .cb-notice {
-    margin-inline: 20px;
+    margin: 16px 20px 0;
+  }
+  .connection-steps {
+    display: flex;
+    list-style: none;
+    gap: 28px;
+    padding: 20px 20px 0;
+    margin: 0;
+  }
+  .connection-steps li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--cb-muted);
+    font-size: 12px;
+  }
+  .connection-steps .current {
+    color: var(--cb-text);
+    font-weight: 600;
+  }
+  .connection-steps .done {
+    color: var(--cb-accent);
+  }
+  .step-number {
+    display: grid;
+    place-items: center;
+    width: 23px;
+    height: 23px;
+    border-radius: 50%;
+    border: 1px solid var(--cb-border);
+    font-family: var(--ui-font-mono);
+    font-size: 11px;
+  }
+  .current .step-number {
+    background: var(--cb-inverse);
+    color: var(--cb-text-inverse);
+    border-color: var(--cb-inverse);
+  }
+  .connection-layout {
+    padding: 20px;
+  }
+  .connection-layout.has-scan {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: 32px;
+  }
+  .scan-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    text-align: center;
+  }
+  .scan-area :deep(.formkit-outer) {
+    text-align: left;
+  }
+  .qr-box {
+    max-width: 100%;
+    background: var(--ui-color-surface-elevated);
+    padding: 8px;
+    border: 1px solid var(--cb-border);
+    border-radius: var(--ui-radius-xl);
+  }
+  .qr-box img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--ui-radius-sm);
+  }
+  .qr-placeholder {
+    display: flex;
+    align-items: center;
+    min-height: 240px;
+    flex-direction: column;
+    justify-content: center;
+    width: 100%;
+    background: var(--cb-subtle);
+    border: 1px dashed var(--cb-border);
+    border-radius: var(--ui-radius-xl);
+    padding: 24px;
+  }
+  .qr-placeholder strong {
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .qr-placeholder p,
+  .muted {
+    margin-top: 8px;
+    color: var(--cb-muted);
+    font-size: 12px;
+    line-height: 1.8;
+  }
+  .qr-caption {
+    font-size: 13px;
+  }
+  .identity-list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .has-scan .identity-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding-top: 12px;
+  }
+  .identity-list dt {
+    color: var(--cb-muted);
+    font-size: 12px;
+  }
+  .identity-list dd {
+    margin-top: 7px;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+  }
+  .credential-ready {
+    color: var(--cb-success);
+  }
+  .primary-actions {
+    margin-top: 20px;
+  }
+  .is-linked .identity-area {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 20px;
+  }
+  .is-linked .primary-actions {
+    margin: 0;
+  }
+  .is-linked .activity {
+    grid-column: 1 / -1;
+    margin-top: 0;
+    padding-top: 16px;
+  }
+  .connection-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .instruction {
+    color: var(--cb-muted);
+    font-size: 12px;
+    line-height: 1.8;
+    margin-bottom: 14px;
+  }
+  .activity {
+    margin-top: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 28px;
+    padding-top: 20px;
+    border-top: 1px solid var(--cb-border);
+  }
+  .activity div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 10px;
+    font-size: 11px;
+    color: var(--cb-muted);
+  }
+  .connection-settings {
+    border-top: 1px solid var(--cb-border);
+  }
+  .connection-settings summary {
+    padding: 12px 20px;
+    background: var(--cb-subtle);
+    color: var(--cb-muted);
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .connection-settings[open] summary {
+    color: var(--cb-text);
+  }
+  .settings-content {
+    padding: 20px;
+  }
+  .credential-config {
+    max-width: 720px;
+  }
+  .settings-description {
+    color: var(--cb-muted);
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 16px;
+  }
+  .connection-maintenance {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: center;
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--cb-border);
+  }
+  .connection-maintenance h3 {
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .connection-maintenance p {
+    color: var(--cb-muted);
+    font-size: 12px;
+    line-height: 1.8;
+    margin-top: 4px;
+  }
+  @container clawbot (max-width: 760px) {
+    .identity-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .connection-layout.has-scan {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+    .scan-area {
+      max-width: 280px;
+      margin: 0 auto;
+    }
+  }
+  @container clawbot (max-width: 500px) {
+    .is-linked .identity-area {
+      grid-template-columns: 1fr;
+    }
+    .connection-summary {
+      flex-wrap: wrap;
+    }
+    .connection-steps {
+      padding-inline: 20px;
+      gap: 16px;
+    }
+    .connection-steps li {
+      gap: 5px;
+      font-size: 11px;
+    }
+    .connection-settings summary {
+      padding-inline: 20px;
+    }
+    .settings-content {
+      padding-inline: 20px;
+    }
+    .connection-panel > .cb-notice {
+      margin-inline: 20px;
+    }
   }
 }
 </style>

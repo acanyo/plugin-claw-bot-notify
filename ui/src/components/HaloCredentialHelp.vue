@@ -31,35 +31,37 @@ const creationVisible = ref(false)
 </template>
 
 <style scoped>
-.credential-help {
-  margin-bottom: 20px;
-  padding: 16px;
-  border: 1px solid var(--cb-border);
-  border-radius: 10px;
-  background: var(--cb-subtle);
-  color: var(--cb-muted);
-  font-size: 13px;
-  line-height: 1.8;
-}
-.credential-help-heading {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px 16px;
-  margin-bottom: 8px;
-}
-h3 {
-  color: var(--cb-text);
-  font-size: 14px;
-  font-weight: 600;
-}
-ol {
-  list-style: decimal;
-  margin: 8px 0 0;
-  padding-left: 20px;
-}
-li + li {
-  margin-top: 4px;
+@layer halo-plugins.claw-bot-notify {
+  .credential-help {
+    margin-bottom: 20px;
+    padding: 16px;
+    border: 1px solid var(--cb-border);
+    border-radius: var(--ui-radius-xl);
+    background: var(--cb-subtle);
+    color: var(--cb-muted);
+    font-size: 13px;
+    line-height: 1.8;
+  }
+  .credential-help-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 16px;
+    margin-bottom: 8px;
+  }
+  h3 {
+    color: var(--cb-text);
+    font-size: 14px;
+    font-weight: 600;
+  }
+  ol {
+    list-style: decimal;
+    margin: 8px 0 0;
+    padding-left: 20px;
+  }
+  li + li {
+    margin-top: 4px;
+  }
 }
 </style>

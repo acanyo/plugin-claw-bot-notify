@@ -63,74 +63,73 @@
 </template>
 
 <style scoped>
-.wechat-guide {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 48px;
-}
-.guide-intro h2 {
-  font-size: 16px;
-  font-weight: 600;
-}
-.guide-intro > p {
-  color: var(--cb-muted);
-  font-size: 12px;
-  margin-top: 7px;
-}
-.quote-example {
-  margin-top: 20px;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 9px;
-}
-.quote-example > span {
-  padding: 5px 10px;
-  border-left: 2px solid var(--cb-border);
-  background: var(--cb-subtle);
-  color: var(--cb-muted);
-  font-size: 12px;
-}
-.quote-example strong {
-  font-size: 14px;
-  font-weight: 500;
-}
-.quote-example small {
-  color: var(--cb-muted);
-  font-size: 12px;
-  line-height: 1.8;
-}
-.guide-commands {
-  display: grid;
-  gap: 18px;
-}
-.guide-commands dt {
-  font-size: 12px;
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-.guide-commands dd {
-  color: var(--cb-muted);
-  font-size: 12px;
-  line-height: 1.8;
-  margin-top: 5px;
-}
-code {
-  background: var(--cb-hover);
-  border-radius: 5px;
-  padding: 2px 6px;
-  font:
-    11px ui-monospace,
-    'SFMono-Regular',
-    Consolas,
-    monospace;
-}
-@container clawbot (max-width: 680px) {
+@layer halo-plugins.claw-bot-notify {
   .wechat-guide {
-    grid-template-columns: 1fr;
-    gap: 24px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+  }
+  .guide-intro h2 {
+    font-size: 16px;
+    font-weight: 600;
+  }
+  .guide-intro > p {
+    color: var(--cb-muted);
+    font-size: 12px;
+    margin-top: 7px;
+  }
+  .quote-example {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 9px;
+  }
+  .quote-example > span {
+    padding: 5px 10px;
+    border-left: 2px solid var(--cb-border);
+    background: var(--cb-subtle);
+    color: var(--cb-muted);
+    font-size: 12px;
+  }
+  .quote-example strong {
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .quote-example small {
+    color: var(--cb-muted);
+    font-size: 12px;
+    line-height: 1.8;
+  }
+  .guide-commands {
+    display: grid;
+    gap: 18px;
+  }
+  .guide-commands dt {
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .guide-commands dd {
+    color: var(--cb-muted);
+    font-size: 12px;
+    line-height: 1.8;
+    margin-top: 5px;
+  }
+  code {
+    background: var(--cb-hover);
+    border-radius: var(--ui-radius-sm);
+    padding: 2px 6px;
+    font-family: var(--ui-font-mono);
+    font-size: 11px;
+  }
+  @container clawbot (max-width: 680px) {
+    .wechat-guide {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
   }
 }
 </style>

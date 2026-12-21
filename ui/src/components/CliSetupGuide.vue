@@ -199,273 +199,275 @@ const currentStep = computed(() =>
 </template>
 
 <style scoped>
-.setup-guide {
-  max-width: 900px;
-  margin: 0 auto 24px;
-  border: 1px solid var(--cb-border);
-  border-radius: 14px;
-  overflow: hidden;
-}
-.setup-guide :deep(.card-body) {
-  padding: 0;
-}
-.setup-content {
-  padding: 30px 32px;
-  display: grid;
-  gap: 22px;
-}
-.setup-intro {
-  display: flex;
-  gap: 14px;
-  align-items: center;
-}
-.setup-icon {
-  display: grid;
-  place-items: center;
-  color: var(--cb-accent);
-  background: var(--cb-accent-soft);
-  width: 46px;
-  height: 46px;
-  border-radius: 12px;
-  flex-shrink: 0;
-}
-.setup-icon svg {
-  width: 24px;
-  height: 24px;
-}
-.setup-intro h2 {
-  font-size: 20px;
-  font-weight: 600;
-  letter-spacing: -0.4px;
-}
-.setup-intro p {
-  margin-top: 5px;
-  color: var(--cb-muted);
-  font-size: 13px;
-  line-height: 1.7;
-}
-.setup-steps {
-  list-style: none;
-  display: flex;
-  margin: 0;
-  padding: 0 0 20px;
-  border-bottom: 1px solid var(--cb-border);
-  gap: 30px;
-}
-.setup-steps li {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--cb-muted);
-  font-size: 13px;
-}
-.setup-steps li[aria-current],
-.setup-steps .complete {
-  color: var(--cb-accent);
-}
-.step-number {
-  display: grid;
-  place-items: center;
-  border: 1px solid var(--cb-border);
-  border-radius: 50%;
-  width: 23px;
-  height: 23px;
-  font-size: 12px;
-}
-[aria-current] .step-number {
-  color: var(--cb-bg);
-  background: var(--cb-accent);
-  border-color: var(--cb-accent);
-}
-.step-number svg {
-  width: 15px;
-}
-.setup-detecting {
-  display: flex;
-  gap: 12px;
-  justify-content: center;
-  align-items: center;
-  min-height: 160px;
-  color: var(--cb-muted);
-}
-.setup-machine {
-  display: grid;
-  grid-template-columns: 1.4fr 1fr 1fr;
-  background: var(--cb-subtle);
-  border: 1px solid var(--cb-border);
-  border-radius: 10px;
-  padding: 20px;
-  gap: 20px;
-}
-.setup-machine div,
-.setup-tools dd {
-  display: grid;
-  gap: 7px;
-}
-.setup-machine span {
-  color: var(--cb-muted);
-  font-size: 12px;
-}
-.setup-machine strong {
-  font-family: ui-monospace, monospace;
-  font-size: 16px;
-  font-weight: 500;
-}
-.setup-machine small {
-  font-family: inherit;
-  font-size: 11px;
-  padding: 2px 5px;
-  color: var(--cb-muted);
-  border: 1px solid var(--cb-border);
-  border-radius: 4px;
-}
-.setup-machine .setup-warning {
-  color: var(--cb-danger);
-}
-.setup-target {
-  font-size: 12px;
-  color: var(--cb-muted);
-  line-height: 1.7;
-  margin-top: -12px;
-}
-.setup-tools {
-  display: grid;
-}
-.setup-tools > div {
-  display: flex;
-  justify-content: space-between;
-  padding: 15px 0;
-  border-bottom: 1px solid var(--cb-border);
-  gap: 20px;
-}
-.setup-tools > div:first-child {
-  padding-top: 0;
-}
-.setup-tools dt {
-  display: grid;
-  gap: 6px;
-}
-.setup-tools strong {
-  font-size: 14px;
-  font-weight: 500;
-}
-.setup-tools span {
-  color: var(--cb-muted);
-  font-size: 12px;
-}
-.setup-tools dd {
-  text-align: right;
-}
-.setup-progress {
-  display: grid;
-  gap: 10px;
-  padding: 17px 18px;
-  background: var(--cb-subtle);
-  border-radius: 9px;
-}
-.setup-progress > div {
-  display: flex;
-  justify-content: space-between;
-  gap: 14px;
-  flex-wrap: wrap;
-  font-size: 13px;
-}
-.setup-progress strong {
-  font-weight: 500;
-}
-.setup-progress span,
-.setup-progress p {
-  font-size: 12px;
-  color: var(--cb-muted);
-}
-.setup-progress progress {
-  width: 100%;
-  height: 7px;
-  accent-color: var(--cb-accent);
-}
-.setup-ready {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  color: var(--cb-accent);
-  font-size: 13px;
-}
-.setup-ready svg {
-  width: 18px;
-  flex-shrink: 0;
-}
-.setup-details {
-  color: var(--cb-muted);
-  font-size: 12px;
-}
-.setup-details summary {
-  cursor: pointer;
-}
-.setup-details dl {
-  display: grid;
-  gap: 10px;
-  margin-top: 16px;
-}
-.setup-details dl div {
-  display: grid;
-  grid-template-columns: 90px 1fr;
-  gap: 14px;
-}
-.setup-details dd {
-  overflow-wrap: anywhere;
-  font-family: ui-monospace, monospace;
-  color: var(--cb-text);
-}
-.setup-details p {
-  margin-top: 14px;
-  line-height: 1.8;
-}
-.setup-actions {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-  padding-top: 5px;
-}
-.setup-skip {
-  margin-left: auto;
-  color: var(--cb-muted);
-  font-size: 12px;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-  background: none;
-  border: 0;
-  padding: 7px 0;
-  cursor: pointer;
-}
-@container clawbot (max-width: 600px) {
+@layer halo-plugins.claw-bot-notify {
+  .setup-guide {
+    max-width: 900px;
+    margin: 0 auto 24px;
+    border: 1px solid var(--cb-border);
+    border-radius: var(--ui-radius-2xl);
+    overflow: hidden;
+  }
+  .setup-guide :deep(.card-body) {
+    padding: 0;
+  }
   .setup-content {
-    padding: 24px 20px;
-    gap: 18px;
+    padding: 30px 32px;
+    display: grid;
+    gap: 22px;
   }
-  .setup-machine {
-    padding: 16px;
-    gap: 16px;
-    grid-template-columns: 1fr 1fr;
+  .setup-intro {
+    display: flex;
+    gap: 14px;
+    align-items: center;
   }
-  .setup-machine > div:first-child {
-    grid-column: 1 / -1;
+  .setup-icon {
+    display: grid;
+    place-items: center;
+    color: var(--cb-accent);
+    background: var(--cb-accent-soft);
+    width: 46px;
+    height: 46px;
+    border-radius: var(--ui-radius-xl);
+    flex-shrink: 0;
   }
-  .setup-steps {
-    gap: 16px;
-    justify-content: space-between;
-  }
-  .setup-steps li {
-    gap: 5px;
-    font-size: 12px;
-  }
-  .setup-skip {
-    margin-left: 0;
-    width: 100%;
-    text-align: left;
+  .setup-icon svg {
+    width: 24px;
+    height: 24px;
   }
   .setup-intro h2 {
-    font-size: 18px;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.4px;
+  }
+  .setup-intro p {
+    margin-top: 5px;
+    color: var(--cb-muted);
+    font-size: 13px;
+    line-height: 1.7;
+  }
+  .setup-steps {
+    list-style: none;
+    display: flex;
+    margin: 0;
+    padding: 0 0 20px;
+    border-bottom: 1px solid var(--cb-border);
+    gap: 30px;
+  }
+  .setup-steps li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--cb-muted);
+    font-size: 13px;
+  }
+  .setup-steps li[aria-current],
+  .setup-steps .complete {
+    color: var(--cb-accent);
+  }
+  .step-number {
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--cb-border);
+    border-radius: 50%;
+    width: 23px;
+    height: 23px;
+    font-size: 12px;
+  }
+  [aria-current] .step-number {
+    color: var(--ui-color-primary-foreground);
+    background: var(--cb-accent);
+    border-color: var(--cb-accent);
+  }
+  .step-number svg {
+    width: 15px;
+  }
+  .setup-detecting {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    align-items: center;
+    min-height: 160px;
+    color: var(--cb-muted);
+  }
+  .setup-machine {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    background: var(--cb-subtle);
+    border: 1px solid var(--cb-border);
+    border-radius: var(--ui-radius-xl);
+    padding: 20px;
+    gap: 20px;
+  }
+  .setup-machine div,
+  .setup-tools dd {
+    display: grid;
+    gap: 7px;
+  }
+  .setup-machine span {
+    color: var(--cb-muted);
+    font-size: 12px;
+  }
+  .setup-machine strong {
+    font-family: var(--ui-font-mono);
+    font-size: 16px;
+    font-weight: 500;
+  }
+  .setup-machine small {
+    font-family: inherit;
+    font-size: 11px;
+    padding: 2px 5px;
+    color: var(--cb-muted);
+    border: 1px solid var(--cb-border);
+    border-radius: var(--ui-radius-sm);
+  }
+  .setup-machine .setup-warning {
+    color: var(--cb-danger);
+  }
+  .setup-target {
+    font-size: 12px;
+    color: var(--cb-muted);
+    line-height: 1.7;
+    margin-top: -12px;
+  }
+  .setup-tools {
+    display: grid;
+  }
+  .setup-tools > div {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--cb-border);
+    gap: 20px;
+  }
+  .setup-tools > div:first-child {
+    padding-top: 0;
+  }
+  .setup-tools dt {
+    display: grid;
+    gap: 6px;
+  }
+  .setup-tools strong {
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .setup-tools span {
+    color: var(--cb-muted);
+    font-size: 12px;
+  }
+  .setup-tools dd {
+    text-align: right;
+  }
+  .setup-progress {
+    display: grid;
+    gap: 10px;
+    padding: 17px 18px;
+    background: var(--cb-subtle);
+    border-radius: var(--ui-radius-lg);
+  }
+  .setup-progress > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    font-size: 13px;
+  }
+  .setup-progress strong {
+    font-weight: 500;
+  }
+  .setup-progress span,
+  .setup-progress p {
+    font-size: 12px;
+    color: var(--cb-muted);
+  }
+  .setup-progress progress {
+    width: 100%;
+    height: 7px;
+    accent-color: var(--ui-color-primary);
+  }
+  .setup-ready {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--cb-success);
+    font-size: 13px;
+  }
+  .setup-ready svg {
+    width: 18px;
+    flex-shrink: 0;
+  }
+  .setup-details {
+    color: var(--cb-muted);
+    font-size: 12px;
+  }
+  .setup-details summary {
+    cursor: pointer;
+  }
+  .setup-details dl {
+    display: grid;
+    gap: 10px;
+    margin-top: 16px;
+  }
+  .setup-details dl div {
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    gap: 14px;
+  }
+  .setup-details dd {
+    overflow-wrap: anywhere;
+    font-family: var(--ui-font-mono);
+    color: var(--cb-text);
+  }
+  .setup-details p {
+    margin-top: 14px;
+    line-height: 1.8;
+  }
+  .setup-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding-top: 5px;
+  }
+  .setup-skip {
+    margin-left: auto;
+    color: var(--cb-muted);
+    font-size: 12px;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    background: none;
+    border: 0;
+    padding: 7px 0;
+    cursor: pointer;
+  }
+  @container clawbot (max-width: 600px) {
+    .setup-content {
+      padding: 24px 20px;
+      gap: 18px;
+    }
+    .setup-machine {
+      padding: 16px;
+      gap: 16px;
+      grid-template-columns: 1fr 1fr;
+    }
+    .setup-machine > div:first-child {
+      grid-column: 1 / -1;
+    }
+    .setup-steps {
+      gap: 16px;
+      justify-content: space-between;
+    }
+    .setup-steps li {
+      gap: 5px;
+      font-size: 12px;
+    }
+    .setup-skip {
+      margin-left: 0;
+      width: 100%;
+      text-align: left;
+    }
+    .setup-intro h2 {
+      font-size: 18px;
+    }
   }
 }
 </style>

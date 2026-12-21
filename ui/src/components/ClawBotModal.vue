@@ -1,14 +1,14 @@
 <script setup lang="ts">
-import { onUnmounted, useTemplateRef } from 'vue'
+import { onUnmounted, ref } from 'vue'
 import { VButton, VModal } from '@halo-dev/components'
 import IconClose from '~icons/ri/close-line'
 
 withDefaults(defineProps<{ title: string; width?: number }>(), { width: 800 })
 defineEmits<{ close: [] }>()
-const modal = useTemplateRef<InstanceType<typeof VModal>>('modal')
+const visible = ref(true)
 const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null
 function close() {
-  modal.value?.close()
+  visible.value = false
 }
 function trapFocus(event: KeyboardEvent) {
   const root = event.currentTarget as HTMLElement
@@ -32,7 +32,7 @@ onUnmounted(() => {
 
 <template>
   <VModal
-    ref="modal"
+    v-model:visible="visible"
     class="clawbot-modal"
     :title="title"
     :width="width"
@@ -44,11 +44,17 @@ onUnmounted(() => {
   >
     <template #header>
       <h2 class="cb-modal-title">{{ title }}</h2>
-      <VButton class="cb-icon-button" :aria-label="`关闭${title}`" @click="close">
+      <VButton
+        class="cb-icon-button"
+        variant="ghost"
+        shape="circle"
+        size="sm"
+        :aria-label="`关闭${title}`"
+        @click="close"
+      >
         <IconClose aria-hidden="true" />
       </VButton>
     </template>
-    <!-- Keep this root stable: Halo's scrollbar relocates the slot's DOM nodes. -->
     <div class="cb-modal-body"><slot /></div>
     <template #footer><slot name="footer" :close="close" /></template>
   </VModal>

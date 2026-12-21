@@ -49,38 +49,40 @@ const activePanel = computed(() =>
 </template>
 
 <style scoped>
-.record-tabs {
-  display: flex;
-  gap: 4px;
-  width: fit-content;
-  max-width: 100%;
-  margin-bottom: 20px;
-  padding: 4px;
-  border-radius: 11px;
-  background: var(--cb-hover);
-}
-.record-tabs a {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 36px;
-  padding: 7px 18px;
-  border-radius: 8px;
-  color: var(--cb-muted);
-  font-size: 13px;
-  text-decoration: none;
-}
-.record-tabs a.active {
-  background: var(--cb-bg);
-  color: var(--cb-text);
-  font-weight: 500;
-}
-.record-tabs a:hover {
-  color: var(--cb-text);
-}
-@media (pointer: coarse) {
+@layer halo-plugins.claw-bot-notify {
+  .record-tabs {
+    display: flex;
+    gap: 4px;
+    width: fit-content;
+    max-width: 100%;
+    margin-bottom: 20px;
+    padding: 4px;
+    border-radius: var(--ui-radius-xl);
+    background: var(--cb-hover);
+  }
   .record-tabs a {
-    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    padding: 7px 18px;
+    border-radius: var(--ui-radius-lg);
+    color: var(--cb-muted);
+    font-size: 13px;
+    text-decoration: none;
+  }
+  .record-tabs a.active {
+    background: var(--cb-bg);
+    color: var(--cb-text);
+    font-weight: 500;
+  }
+  .record-tabs a:hover {
+    color: var(--cb-text);
+  }
+  @media (pointer: coarse) {
+    .record-tabs a {
+      min-height: 44px;
+    }
   }
 }
 </style>

@@ -79,6 +79,7 @@ const resultOptions = [
         <VLoading v-if="loading && records.length === 0" />
         <VEmpty
           v-else-if="!error && records.length === 0"
+          :show-image="false"
           title="没有符合条件的指令"
           message="在微信发送指令后，处理记录会显示在这里。"
         />
@@ -157,119 +158,120 @@ const resultOptions = [
 </template>
 
 <style scoped>
-.record-toolbar {
-  display: flex;
-  width: 100%;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px 24px;
-  padding: 14px 20px;
-}
-.record-filters {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px 20px;
-}
-.record-filters :deep(.text-gray-700) {
-  color: var(--cb-muted);
-}
-.record-filters :deep(.text-gray-700:hover) {
-  color: var(--cb-text);
-}
-.records-hint {
-  margin-top: 12px;
-}
-.record-code {
-  color: var(--cb-muted);
-  background: var(--cb-hover);
-  padding: 2px 6px;
-  border-radius: 5px;
-  font:
-    10px ui-monospace,
-    monospace;
-  margin-left: 8px;
-}
-.execution-field {
-  min-width: 150px;
-}
-.receipt-field {
-  min-width: 110px;
-  max-width: 180px;
-}
-.cb-record-list :deep(.entity-start-wrapper) {
-  padding: 16px 12px 16px 20px;
-}
-.cb-record-list :deep(.entity-end-wrapper) {
-  padding-block: 16px;
-  padding-right: 20px;
-}
-.cb-record-list :deep(.entity-end) {
-  gap: 24px;
-}
-.cb-record-list :deep(.entity-field-title) {
-  font-size: 12px;
-  font-weight: 500;
-}
-.cb-record-list :deep(.entity-field-description) {
-  font-size: 12px;
-  font-variant-numeric: tabular-nums;
-}
-.command-identity :deep(.entity-field-title) {
-  font-size: 14px;
-  font-weight: 600;
-}
-.execution-field :deep(.entity-field-title) {
-  overflow: visible;
-}
-.execution-field :deep(.entity-field-description) {
-  margin-top: 6px;
-}
-@container clawbot (max-width: 960px) {
-  .cb-record-list :deep(.entity-end) {
-    gap: 16px;
-  }
-  .execution-field {
-    min-width: 136px;
-  }
-}
-@container clawbot (max-width: 740px) {
-  .cb-record-list :deep(table),
-  .cb-record-list :deep(tbody),
-  .cb-record-list :deep(.entity-wrapper) {
-    display: block;
-    width: 100%;
-  }
-  .cb-record-list :deep(.entity-wrapper) {
-    padding: 16px 20px;
-  }
-  .cb-record-list :deep(.entity-start-wrapper),
-  .cb-record-list :deep(.entity-end-wrapper) {
-    display: block;
-    padding: 0;
-  }
-  .cb-record-list :deep(.entity-end) {
-    margin-top: 16px;
-    justify-content: flex-start;
-    flex-wrap: wrap;
-    gap: 16px 24px;
-  }
-}
-@container clawbot (max-width: 440px) {
+@layer halo-plugins.claw-bot-notify {
   .record-toolbar {
-    padding: 14px 16px;
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    padding: 14px 20px;
   }
   .record-filters {
-    width: 100%;
-    gap: 12px 16px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+  }
+  .record-filters :deep(.text-gray-700) {
+    color: var(--cb-muted);
+  }
+  .record-filters :deep(.text-gray-700:hover) {
+    color: var(--cb-text);
+  }
+  .records-hint {
+    margin-top: 12px;
+  }
+  .record-code {
+    color: var(--cb-muted);
+    background: var(--cb-hover);
+    padding: 2px 6px;
+    border-radius: var(--ui-radius-sm);
+    font-family: var(--ui-font-mono);
+    font-size: 10px;
+    margin-left: 8px;
+  }
+  .execution-field {
+    min-width: 150px;
+  }
+  .receipt-field {
+    min-width: 110px;
+    max-width: 180px;
+  }
+  .cb-record-list :deep(.entity-start-wrapper) {
+    padding: 16px 12px 16px 20px;
+  }
+  .cb-record-list :deep(.entity-end-wrapper) {
+    padding-block: 16px;
+    padding-right: 20px;
   }
   .cb-record-list :deep(.entity-end) {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+    gap: 24px;
   }
-  .cb-record-list .cb-button {
-    justify-self: start;
+  .cb-record-list :deep(.entity-field-title) {
+    font-size: 12px;
+    font-weight: 500;
+  }
+  .cb-record-list :deep(.entity-field-description) {
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+  .command-identity :deep(.entity-field-title) {
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .execution-field :deep(.entity-field-title) {
+    overflow: visible;
+  }
+  .execution-field :deep(.entity-field-description) {
+    margin-top: 6px;
+  }
+  @container clawbot (max-width: 960px) {
+    .cb-record-list :deep(.entity-end) {
+      gap: 16px;
+    }
+    .execution-field {
+      min-width: 136px;
+    }
+  }
+  @container clawbot (max-width: 740px) {
+    .cb-record-list :deep(table),
+    .cb-record-list :deep(tbody),
+    .cb-record-list :deep(.entity-wrapper) {
+      display: block;
+      width: 100%;
+    }
+    .cb-record-list :deep(.entity-wrapper) {
+      padding: 16px 20px;
+    }
+    .cb-record-list :deep(.entity-start-wrapper),
+    .cb-record-list :deep(.entity-end-wrapper) {
+      display: block;
+      padding: 0;
+    }
+    .cb-record-list :deep(.entity-end) {
+      margin-top: 16px;
+      justify-content: flex-start;
+      flex-wrap: wrap;
+      gap: 16px 24px;
+    }
+  }
+  @container clawbot (max-width: 440px) {
+    .record-toolbar {
+      padding: 14px 16px;
+    }
+    .record-filters {
+      width: 100%;
+      gap: 12px 16px;
+    }
+    .cb-record-list :deep(.entity-end) {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .cb-record-list .cb-button {
+      justify-self: start;
+    }
   }
 }
 </style>

@@ -18,7 +18,7 @@ defineEmits<{ close: [] }>()
       class="credential-frame"
     />
     <template #footer="{ close }">
-      <VButton class="cb-button cb-primary" type="secondary" @click="close"
+      <VButton class="cb-button cb-primary" color="neutral" variant="solid" @click="close"
         >完成，返回填写令牌</VButton
       >
     </template>
@@ -26,18 +26,20 @@ defineEmits<{ close: [] }>()
 </template>
 
 <style scoped>
-.credential-modal-help {
-  margin-bottom: 16px;
-  color: var(--cb-muted);
-  font-size: 13px;
-  line-height: 1.8;
-}
-.credential-frame {
-  display: block;
-  width: 100%;
-  height: 66vh;
-  border: 1px solid var(--cb-border);
-  border-radius: 10px;
-  background: #fff;
+@layer halo-plugins.claw-bot-notify {
+  .credential-modal-help {
+    margin-bottom: 16px;
+    color: var(--cb-muted);
+    font-size: 13px;
+    line-height: 1.8;
+  }
+  .credential-frame {
+    display: block;
+    width: 100%;
+    height: 66vh;
+    border: 1px solid var(--cb-border);
+    border-radius: var(--ui-radius-xl);
+    background: var(--cb-bg);
+  }
 }
 </style>

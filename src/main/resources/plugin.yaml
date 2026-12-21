@@ -9,7 +9,7 @@ metadata:
     store.halo.run/app-id: app-orzbbie3
 spec:
   enabled: true
-  requires: ">=2.27.0"
+  requires: ">=2.28.0"
   settingName: clawbot-settings
   configMapName: clawbot-config
   pluginDependencies:

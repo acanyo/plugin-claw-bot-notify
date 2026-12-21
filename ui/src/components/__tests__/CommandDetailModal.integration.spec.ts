@@ -4,10 +4,10 @@ import { defineComponent, h, nextTick, reactive, ref } from 'vue'
 import type { CommandDetail } from '@/api/generated'
 import CommandDetailModal from '../CommandDetailModal.vue'
 
-enableAutoUnmount(afterEach)
 afterEach(() => {
   document.body.innerHTML = ''
 })
+enableAutoUnmount(afterEach)
 
 async function fixture() {
   const trigger = document.createElement('button')
@@ -34,12 +34,7 @@ async function fixture() {
     { attachTo: document.body, global: { stubs: { RouterLink: true, transition: false } } },
   )
   await flushPromises()
-  // Reproduce OverlayScrollbars relocating the native modal's slot nodes.
   const body = document.querySelector('.modal-body')!
-  const viewport = document.createElement('div')
-  viewport.className = 'test-scroll-viewport'
-  viewport.append(...Array.from(body.childNodes))
-  body.append(viewport)
   return { view, state, open, body, trigger }
 }
 
@@ -117,8 +112,11 @@ describe('command detail with the real Halo modal', () => {
       if (action === 'escape')
         document
           .querySelector('[role="dialog"]')!
-          .dispatchEvent(new KeyboardEvent('keyup', { key: 'Escape', bubbles: true }))
-      if (action === 'backdrop') document.querySelector<HTMLElement>('.modal-layer')!.click()
+          .dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
+      if (action === 'backdrop')
+        document
+          .querySelector<HTMLElement>('.modal-layer')!
+          .dispatchEvent(new MouseEvent('pointerdown', { button: 0, bubbles: true }))
       await afterClose()
       expect(document.querySelector('[role="dialog"]')).toBeNull()
     },
